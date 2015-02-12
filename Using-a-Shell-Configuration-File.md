@@ -30,14 +30,14 @@ ls ()
 }
 ```
 
-# Shell Command's Approach
+# ShellCommand's Approach
 
-Of the various possible permutations of shells, `Shell Command` creates a non-interactive, non-login shell to run its commands. This avoids:
+Of the various possible permutations of shells, `ShellCommand` creates a non-interactive, non-login shell to run its commands. This avoids:
 
 * executing any profile scripts, which may contain a lot more functionality than is necessary for a small command;
 * creating an interactive shell, which does all sorts of additional things, such as checking for email.
 
-However, this does mean that if we want any settings that are used in interactive shells we need to load them, since Bash won't do it for us. For this reason, just before the required command is run `Shell Command` checks the environment variable `ENV` to locate any interactive shell script, and if the variable is present the script referred to is executed.
+However, this does mean that if we want any settings that are used in interactive shells we need to load them, since Bash won't do it for us. For this reason, just before the required command is run `ShellCommand` checks the environment variable `ENV` to locate any interactive shell script, and if the variable is present the script referred to is executed.
 
 Note that when running Sublime on Mac OS via its icon, the `ENV` value is not propagated through. This is a 'feature' of Mac OS rather than Sublime, and there are two ways around this. The first is to use the `launchctl` command in profile scripts to make specific environment variables available to GUI applications:
 
@@ -73,7 +73,7 @@ st ()
 
 # Aliases versus Functions
 
-For some reason aliases don't work within shells created in Python, but functions do. There are some suggestions that functions are preferred over aliases anyway, but regardless of whether that's true or not, any aliases that are needed within `Shell Command` would have to be mapped to functions. So this:
+For some reason aliases don't work within shells created in Python, but functions do. There are some suggestions that functions are preferred over aliases anyway, but regardless of whether that's true or not, any aliases that are needed within `ShellCommand` would have to be mapped to functions. So this:
 
 ```shell
 alias ls=ls -al
